@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciclo de Vida del Dispositivo y Obsolescencia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #020617;
+            color: white;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            padding: 2rem;
+            box-sizing: border-box;
+            animation: slideFade 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        @keyframes slideFade {
+            from { opacity: 0; transform: scale(0.97) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #10b981, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            max-width: 1100px;
+            backdrop-filter: blur(15px);
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.8);
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 2rem;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            z-index: 100;
+        }
+
+        .btn-nav {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            padding: 0.8rem 2.2rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-nav:hover {
+            background: #10b981;
+            color: #020617;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -10px rgba(16, 185, 129, 0.5);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #10b981, #a855f7);
+            transition: width 0.3s;
+            z-index: 1000;
+        }
+
+        .step-pill {
+            @apply bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-bold inline-block mb-2;
+        }
+
+        /* Custom scrollbar for cards */
+        .card::-webkit-scrollbar { width: 6px; }
+        .card::-webkit-scrollbar-thumb { background: #10b981; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progress"></div>
+
+    <!-- Slide 0: Portada -->
+    <div class="slide active" id="slide-0">
+        <div class="card">
+            <span class="text-emerald-400 font-bold uppercase tracking-widest text-xs mb-4 block">Tecnología y Medio Ambiente</span>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6">El Costo de la <span class="gradient-text">Conexión</span></h1>
+            <p class="text-xl text-slate-400 mb-8">Ciclo de vida de los dispositivos, obsolescencia y consumo consciente</p>
+            <div class="flex justify-center gap-8 text-emerald-500">
+                <i class="fas fa-recycle text-4xl"></i>
+                <i class="fas fa-mobile-alt text-4xl"></i>
+                <i class="fas fa-dumpster-fire text-4xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 1: El Ciclo de Vida Completo -->
+    <div class="slide" id="slide-1">
+        <h2 class="text-4xl font-bold mb-6 text-emerald-400">¿De dónde viene tu tecnología?</h2>
+        <div class="card text-left">
+            <p class="text-slate-300 text-sm mb-6">Un dispositivo electrónico recorre un largo y costoso camino antes de llegar a tus manos:</p>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                    <span class="step-pill">Fase 1</span>
+                    <h4 class="font-bold text-emerald-400 mb-2">Minería y Extracción</h4>
+                    <p class="text-xs text-slate-400">Se extraen metales valiosos y escasos como el **coltán**, **litio** y **cobalto**, a menudo dañando ecosistemas y en condiciones de trabajo injustas.</p>
+                </div>
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                    <span class="step-pill">Fase 2</span>
+                    <h4 class="font-bold text-emerald-400 mb-2">Fabricación</h4>
+                    <p class="text-xs text-slate-400">Las fábricas combinan plásticos, vidrio y microchips mediante procesos industriales que consumen grandes cantidades de agua y energía.</p>
+                </div>
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                    <span class="step-pill">Fase 3</span>
+                    <h4 class="font-bold text-emerald-400 mb-2">Uso y Consumo</h4>
+                    <p class="text-xs text-slate-400">El dispositivo llega a nosotros. Consume energía eléctrica diariamente y requiere almacenamiento en la nube (que también gasta energía).</p>
+                </div>
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                    <span class="step-pill">Fase 4</span>
+                    <h4 class="font-bold text-emerald-400 mb-2">Fin de Vida</h4>
+                    <p class="text-xs text-slate-400">Cuando deja de usarse, se convierte en **basura electrónica (e-waste)**. Si no se desecha bien, sus químicos tóxicos envenenan la tierra.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Obsolescencia Programada -->
+    <div class="slide" id="slide-2">
+        <h2 class="text-4xl font-bold mb-6 text-emerald-400">Obsolescencia Programada: Diseñado para fallar</h2>
+        <div class="card text-left">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-emerald-300 mb-4"><i class="fas fa-tools mr-2"></i>¿Qué es?</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Es la decisión de los fabricantes de **reducir a propósito** la vida útil de un dispositivo para obligar al usuario a comprar un modelo nuevo.
+                    </p>
+                    <p class="text-slate-400 text-xs">
+                        No es que la tecnología no pueda durar más, es que a las empresas les conviene que se rompa o deje de ser útil después de un tiempo determinado.
+                    </p>
+                </div>
+                <div class="space-y-4 bg-emerald-500/5 p-6 rounded-2xl border border-emerald-500/20">
+                    <h4 class="font-bold text-emerald-400 text-sm uppercase">Ejemplos muy reales:</h4>
+                    <ul class="text-xs space-y-3 text-slate-300">
+                        <li><i class="fas fa-battery-quarter text-red-400 mr-2"></i><strong>Baterías selladas:</strong> Dispositivos donde no puedes cambiar la batería fácilmente cuando pierde vida útil.</li>
+                        <li><i class="fas fa-sync text-red-400 mr-2"></i><strong>Actualizaciones lentas:</strong> Actualizaciones de software que ralentizan el hardware viejo.</li>
+                        <li><i class="fas fa-ban text-red-400 mr-2"></i><strong>Falta de repuestos:</strong> Piezas únicas que no se consiguen o cuestan más caro cambiarlas que comprar un celular nuevo.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Obsolescencia Percibida -->
+    <div class="slide" id="slide-3">
+        <h2 class="text-4xl font-bold mb-6 text-emerald-400">Obsolescencia Percibida: Diseñado para aburrirte</h2>
+        <div class="card text-left">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-4 bg-purple-500/5 p-6 rounded-2xl border border-purple-500/20">
+                    <h4 class="font-bold text-purple-400 text-sm uppercase">Cómo nos manipulan:</h4>
+                    <ul class="text-xs space-y-3 text-slate-300">
+                        <li><i class="fas fa-eye text-purple-400 mr-2"></i><strong>Cambios estéticos:</strong> Modificar el diseño exterior o el color para que se note a simple vista que tienes un modelo "viejo".</li>
+                        <li><i class="fas fa-bullhorn text-purple-400 mr-2"></i><strong>Publicidad masiva:</strong> Mensajes que te hacen sentir que si no tienes lo último, estás desactualizado.</li>
+                        <li><i class="fas fa-users text-purple-400 mr-2"></i><strong>Presión social:</strong> "Modas" entre tus amigos que te hacen querer cambiar un celular que funciona perfectamente.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-purple-300 mb-4"><i class="fas fa-brain mr-2"></i>¿Qué es?</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Ocurre cuando el dispositivo **funciona perfectamente**, pero las empresas y el marketing te hacen **sentir** que ya es viejo, inútil o está fuera de moda.
+                    </p>
+                    <p class="text-slate-400 text-xs">
+                        Aquí el desgaste no es físico ni de software, es mental. El deseo de cambiarlo es puramente psicológico y social.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: El Problema de la Basura Electrónica (E-Waste) -->
+    <div class="slide" id="slide-4">
+        <h2 class="text-4xl font-bold mb-6 text-emerald-400">El Monstruo Silencioso: E-Waste</h2>
+        <div class="card text-left">
+            <p class="text-slate-300 text-sm mb-6">La combinación de ambas obsolescencias genera toneladas de basura tecnológica cada minuto a nivel global:</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-slate-900/60 p-5 rounded-xl border border-red-500/20">
+                    <h4 class="font-bold text-red-400 mb-2"><i class="fas fa-skull-crossbones mr-2"></i>Componentes Tóxicos</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Las placas y baterías contienen plomo, mercurio, arsénico y cadmio. Si terminan en la basura común, estos metales se filtran al agua subterránea y envenenan la cadena alimentaria.</p>
+                </div>
+                <div class="bg-slate-900/60 p-5 rounded-xl border border-amber-500/20">
+                    <h4 class="font-bold text-amber-400 mb-2"><i class="fas fa-globe-africa mr-2"></i>Vertederos Tecnológicos</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Muchos países desarrollados envían sus residuos electrónicos a países en desarrollo de África y Asia (como el famoso vertedero de Agbogbloshie en Ghana), externalizando su contaminación.</p>
+                </div>
+                <div class="bg-slate-900/60 p-5 rounded-xl border border-emerald-500/20">
+                    <h4 class="font-bold text-emerald-400 mb-2"><i class="fas fa-gem mr-2"></i>Pérdida de Recursos</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Tirar un dispositivo es tirar recursos valiosos. Una tonelada de celulares viejos contiene mucha más concentración de oro y cobre que una tonelada de roca extraída directamente de una mina.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Consumo Consciente y Responsabilidad -->
+    <div class="slide" id="slide-5">
+        <h2 class="text-4xl font-bold mb-6 text-emerald-400">¿Cómo ser un Consumidor Responsable?</h2>
+        <div class="card text-left content-scroll">
+            <h3 class="text-xl font-bold text-emerald-300 mb-4">Estrategias para combatir el desecho tecnológico:</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-wrench text-emerald-400 mt-1"></i>
+                        <div>
+                            <strong class="text-emerald-300 block">Derecho a Reparar:</strong>
+                            <span>Elige marcas que faciliten la reparación, vendan repuestos oficiales y ofrezcan manuales abiertos. ¡No tires, repara!</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-hourglass-half text-emerald-400 mt-1"></i>
+                        <div>
+                            <strong class="text-emerald-300 block">Alarga la Vida Útil:</strong>
+                            <span>Cuida tu batería (no la dejes cargando toda la noche al 100%), usa protectores y limpia el almacenamiento antes de pensar que tu PC "está lenta".</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-hands-helping text-emerald-400 mt-1"></i>
+                        <div>
+                            <strong class="text-emerald-300 block">Donación y Reuso:</strong>
+                            <span>Si tu dispositivo aún funciona pero ya no lo usas, dónalo o venderlo. Lo que para ti es viejo, para otra persona puede ser su primera herramienta de estudio.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-leaf text-emerald-400 mt-1"></i>
+                        <div>
+                            <strong class="text-emerald-300 block">Desecho Responsable:</strong>
+                            <span>Nunca tires tecnología a la basura común. Busca puntos de recolección especializados (como los planes de reciclaje y recambio de laptops de Plan Ceibal).</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Zona de Reflexión y Debate -->
+    <div class="slide" id="slide-6">
+        <h2 class="text-4xl font-bold mb-8 text-emerald-400">Espacio de Diálogo en Clase</h2>
+        <div class="card border-l-4 border-emerald-500">
+            <div class="space-y-8 text-left py-4">
+                <div class="flex items-center gap-6">
+                    <i class="fas fa-question-circle text-4xl text-emerald-500"></i>
+                    <p class="text-lg font-semibold">¿Cuántos celulares o tablets viejas que ya no se usan hay guardadas en tu casa? ¿Por qué siguen ahí?</p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <i class="fas fa-shopping-cart text-4xl text-emerald-500"></i>
+                    <p class="text-lg font-semibold">¿Alguna vez quisiste cambiar tu dispositivo solo porque salió uno nuevo con mejor diseño o color, aunque el tuyo anduviera genial?</p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <i class="fas fa-handshake text-4xl text-emerald-500"></i>
+                    <p class="text-lg font-semibold">¿Estarías dispuesto a comprar un celular reacondicionado (usado pero reparado a nuevo) en lugar de uno totalmente nuevo para cuidar el planeta?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Actividad Final -->
+    <div class="slide" id="slide-7">
+        <div class="card border-emerald-500 border-2">
+            <h1 class="text-3xl font-extrabold mb-4 gradient-text">Misión: Auditores del Consumo Tecnológico</h1>
+            <p class="text-sm mb-4 text-slate-300 italic">Trabajo en parejas o equipos de 3 integrantes. Elaboren su informe con pensamiento crítico.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                <div class="bg-slate-900/50 p-4 rounded-xl border border-emerald-500/20 content-scroll" style="max-height: 45vh; overflow-y: auto;">
+                    <h4 class="font-bold text-emerald-400 mb-3 text-sm">Cuestionario de Investigación:</h4>
+                    <ol class="text-xs space-y-3 list-decimal list-inside text-slate-300">
+                        <li><strong>Censo en el Hogar:</strong> Entrevisten a sus familias y cuenten cuántos dispositivos electrónicos (celulares, TVs, consolas, PCs) están guardados y en desuso en sus hogares. ¿Cuál es la razón por la que no se usan?</li>
+                        <li><strong>Detección de Obsolescencia:</strong> Elijan un dispositivo que tengan actualmente. Busquen en internet si tiene fama de tener "obsolescencia programada" (por ejemplo: fallas comunes de batería, pantallas que se rompen fácil o falta de actualizaciones). Expliquen su caso.</li>
+                        <li><strong>La Trampa de la Moda:</strong> Analicen el último modelo de celular lanzado por una marca conocida (ej. Apple, Samsung, Xiaomi). ¿Cuáles son las diferencias reales con el modelo anterior? ¿Es obsolescencia programada o percibida la que nos empuja a comprarlo?</li>
+                        <li><strong>Mapa de Desecho Local:</strong> Investiguen dónde se pueden entregar residuos electrónicos (basura tecnológica) de manera segura y responsable en su departamento o localidad (por ejemplo, verifiquen si hay campañas locales o el rol de Plan Ceibal).</li>
+                    </ol>
+                </div>
+                <div class="bg-slate-900/50 p-4 rounded-xl border border-purple-500/20">
+                    <h4 class="font-bold text-purple-400 mb-3 text-sm">Pautas para la Entrega de la Actividad:</h4>
+                    <ul class="text-xs space-y-3 text-slate-300">
+                        <li><i class="fas fa-file-invoice mr-2 text-purple-400"></i><strong>Portada Formal:</strong> Debe incluir el nombre de la Asignatura, los Integrantes del equipo y la Fecha de entrega de la tarea.</li>
+                        <li><i class="fas fa-images mr-2 text-purple-400"></i><strong>Apoyo Visual:</strong> Agreguen **imágenes relevantes** que ejemplifiquen los conceptos (ej. fotos de e-waste, capturas de los modelos analizados).</li>
+                        <li><i class="fas fa-tools mr-2 text-purple-400"></i><strong>Formato:</strong> Presentación en Canva, Google Slides o Genially para exponer sus hallazgos.</li>
+                        <li><i class="fas fa-lightbulb mr-2 text-purple-400"></i><strong>Propuesta:</strong> Propongan una idea sencilla para reducir la basura electrónica en el propio liceo.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn-nav" onclick="prevSlide()"><i class="fas fa-chevron-left mr-2"></i>Anterior</button>
+        <button class="btn-nav" onclick="nextSlide()">Siguiente<i class="fas fa-chevron-right ml-2"></i></button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progress = document.getElementById('progress');
+
+        function updateProgress() {
+            const percent = ((currentSlide + 1) / slides.length) * 100;
+            progress.style.width = percent + '%';
+        }
+
+        function showSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            slides[index].classList.add('active');
+            updateProgress();
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        updateProgress();
+    </script>
+</body>
+</html>
